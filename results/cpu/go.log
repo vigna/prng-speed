@@ -1,0 +1,12 @@
+Wed Dec  2 08:58:52 UTC 2026 start
+cpu8: performance min 4510205 max 4510205
+cpu: AMD EPYC 9R45 96-Core Processor
+smt: 0
+Wed Dec  2 08:58:55 UTC 2026 built 27 + 27 binaries
+Wed Dec  2 08:59:03 UTC 2026 round warmup completed
+Wed Dec  2 09:02:20 UTC 2026 round 1 completed
+Wed Dec  2 09:05:38 UTC 2026 round 2 completed
+Wed Dec  2 09:08:56 UTC 2026 round 3 completed
+Wed Dec  2 09:12:14 UTC 2026 round 4 completed
+Wed Dec  2 09:15:32 UTC 2026 round 5 completed
+Wed Dec  2 09:15:32 UTC 2026 done

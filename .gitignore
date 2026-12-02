@@ -13,6 +13,10 @@
 /gpu/*.sass
 /gpu/speed-gpu
 /gpu/clocks.csv
+# The logs of the sessions of the website are tracked, even when a global
+# gitignore excludes *.out and *.log
+!/results/cpu/*.out
+!/results/cpu/*.log
 nohup.out
 CLAUDE.md
 aws.sh

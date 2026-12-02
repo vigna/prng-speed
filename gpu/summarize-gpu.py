@@ -7,8 +7,9 @@ the five runs for each number of threads per block of the time per 32-bit output
 of the whole GPU (ps), the same time multiplied by the number of multiprocessors (the
 time of a single multiprocessor, analogous to a core of a CPU), the corresponding
 throughput, the number of threads per block of the minimum, and the registers per
-thread of the kernel. With --markdown, it prints the two times in GitHub Markdown,
-fastest first, with links to the sources relative to the root of the repository
+thread of the kernel. With --markdown, it prints the two times of the generators
+of the table of the website (WEBSITE below) in GitHub Markdown, fastest first,
+with links to the sources relative to the root of the repository
 (results/update.py puts them in README.md); with --tsv, one line per generator,
 with full precision (read by the script that updates the website)."""
 import collections, glob, os, re, sys
@@ -31,6 +32,9 @@ GENS = (("MWC64X_32", "MWC64X/32", "MWC64X_32.c"),
         ("xorwow", "XORWOW (cuRAND)", ""),
         ("philox4x32-10", "Philox4x32-10 (cuRAND, curand4())", ""),
         ("MRG32k3a", "MRG32k3a (cuRAND)", ""))
+# The generators in the table of the website: the Markdown table contains only them
+WEBSITE = {"MWC64X_32", "MWC128X_32", "xoshiro128++", "xoshiro128+", "MWC128X", "sfc32", "pcg32", "xorwow",
+           "philox4x32-10", "MRG32k3a"}
 
 runs = collections.defaultdict(lambda: collections.defaultdict(list))
 for l in open(f"{D}/speed-gpu"):
@@ -93,7 +97,7 @@ if fmt == "markdown":
     print("| PRNG | ps/32 bits (GPU) | ps/32 bits (multiprocessor) |")
     print("|:--|--:|--:|")
     # Fastest first
-    for g, name, _ in sorted(GENS, key=lambda x: best[x[0]][0]):
+    for g, name, _ in sorted((x for x in GENS if x[0] in WEBSITE), key=lambda x: best[x[0]][0]):
         # Asterisks of scramblers escaped, as Markdown would take them as emphasis
         label = name.replace("*", "\\*")
         print(f"| [{label}](gpu/{quote(g + '-gpu-speed.cu')}) | {1000 * best[g][0]:.3f} | {1000 * sms * best[g][0]:.1f} |")
