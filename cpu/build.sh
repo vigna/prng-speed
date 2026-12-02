@@ -10,8 +10,9 @@
 # -mno-avx512vl, as GCC with AVX-512 moves the 128-bit intermediate values of the
 # plain generators through vector registers. The novec entries disable
 # auto-vectorization, which turns the harness loop of SplitMix (both compilers)
-# and of wyrand (Clang) into vector code. The cxx entries are C++. Sources are in
-# subdirectories by family; -iquote . lets them include harness.c.
+# and of wyrand (Clang) into vector code, and makes Clang compute in vector
+# registers some shifts of the state of RANLUX. The cxx entries are C++. Sources
+# are in subdirectories by family; -iquote . lets them include harness.c.
 cd "$(dirname "$0")"
 GCC=${GCC:-gcc}
 CLANG=${CLANG:-clang}

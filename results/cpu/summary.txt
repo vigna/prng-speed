@@ -32,6 +32,7 @@ SFMT19937                 0.99    0.56    1.22    0.69
 SFMT607                   1.15    0.65    0.97    0.55
 WELL512a                  3.58    2.03    3.57    2.03
 MIXMAX17                  1.08    0.61    1.32    0.75
+RANLUX-3                  3.79    2.15    3.84    2.18
 
 Floating-point generation (prng.di.unimi.it)
                                    GCC           Clang

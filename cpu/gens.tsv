@@ -19,6 +19,7 @@ SFMT19937	main	f2-linear/sfmt-speed.c	int	-Wno-strict-aliasing -DHAVE_SSE2 -DSFM
 SFMT607	main	f2-linear/sfmt-speed.c	int	-Wno-strict-aliasing -DHAVE_SSE2 -DSFMT_MEXP=607
 WELL512a	main	f2-linear/well512a-speed.c	int	
 MIXMAX17	main	congruential/mixmax17-speed.c	int	
+RANLUX-3	main	congruential/ranlux-speed.c	novec	-DP=223
 xoshiro256+-double	fp	xoshiro/xoshiro256+-double-speed.c	int	-DA=17 -DB=45
 dSFMT521-double	fp	f2-linear/dsfmt-speed.c	int	-Wno-strict-aliasing -DHAVE_SSE2 -DDSFMT_MEXP=521 -DHARNESS_DOUBLE
 xoroshiro128+-vect	vect	xoshiro/xoroshiro128+-vect-speed.c	vect	
@@ -60,6 +61,9 @@ xoroshiro1024**	other	xoshiro/xoroshiro1024**-speed.c	int	-DA=25 -DB=27 -DC=36 -
 xorshift1024*	other	xoshiro/xorshift1024starphi-speed.c	int	-DA=31 -DB=11 -DC=30
 xorshift128+	other	xoshiro/xorshift128plus-speed.c	int	-DA=23 -DB=18 -DC=5
 MRG32k3a	other	congruential/MRG32k3a-speed.c	int	
+RANLUX-1	other	congruential/ranlux-speed.c	novec	-DP=48
+RANLUX-2	other	congruential/ranlux-speed.c	novec	-DP=97
+RANLUX-4	other	congruential/ranlux-speed.c	novec	-DP=389
 KISS	other	other/kiss-speed.c	int	
 MSWS	other	other/msws-speed.c	int	
 CMWC4096	other	mwc/cmwc4096-speed.c	int	
